@@ -50,11 +50,11 @@ public class VoidProwlerEntity extends Monster {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, (double) 1.0F, false));
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, (double) 1.0F, 0.0F));
-        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 20.0F));
 
-        this.targetSelector.addGoal(1,new VoidProwlerNearestTargetGoal(this,Player.class,true));
-        this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Endermite.class, true, false));
+        this.targetSelector.addGoal(0,new VoidProwlerNearestTargetGoal(this,Player.class,true));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Endermite.class, true, false));
     }
 
 
@@ -170,20 +170,13 @@ public class VoidProwlerEntity extends Monster {
         if (this.distanceTo(entity) > 8) {
             float distToTravel = this.distanceTo(entity) / 2;
 
-            double posX = this.getX();
-            double posY = this.getY();
-            double posZ = this.getZ() + dir.x * distToTravel;
+            double posX = this.getX() - dir.x * distToTravel;
+            double posY = this.getY() +(this.random.nextInt(16)) - dir.y * distToTravel;
+            double posZ = this.getZ() - dir.z * distToTravel;
             return this.teleport(posX, posY, posZ);
         }else {
             return this.teleport(entity.getX(), entity.getY(), entity.getZ());
         }
-//        Vec3 dir = new Vec3(this.getX() - entity.getX(), this.getY(0.5) - entity.getEyeY(), this.getZ() - entity.getZ());
-//        dir = dir.normalize();
-//        double d = 16.0;
-//        double xx = this.getX() + (this.random.nextDouble() - 0.5) * 8.0 - dir.x * 16.0;
-//        double yy = this.getY() + (this.random.nextInt(16) - 8) - dir.y * 16.0;
-//        double zz = this.getZ() + (this.random.nextDouble() - 0.5) * 8.0 - dir.z * 16.0;
-//        return this.teleport(xx, yy, zz);
     }
 
     //custom goal
