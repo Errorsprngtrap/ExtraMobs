@@ -164,13 +164,26 @@ public class VoidProwlerEntity extends Monster {
     }
 
     private boolean teleportTowardsEntity(Entity entity) {
-        Vec3 dir = new Vec3(this.getX() - entity.getX(), this.getY(0.5) - entity.getEyeY(), this.getZ() - entity.getZ());
+        Vec3 dir = new Vec3(this.getX() - entity.getX(),this.getY() - entity.getY(),this.getZ() - entity.getZ());
         dir = dir.normalize();
-        double d = 16.0;
-        double xx = this.getX() + (this.random.nextDouble() - 0.5) * 8.0 - dir.x * 16.0;
-        double yy = this.getY() + (this.random.nextInt(16) - 8) - dir.y * 16.0;
-        double zz = this.getZ() + (this.random.nextDouble() - 0.5) * 8.0 - dir.z * 16.0;
-        return this.teleport(xx, yy, zz);
+
+        if (this.distanceTo(entity) > 8) {
+            float distToTravel = this.distanceTo(entity) / 2;
+
+            double posX = this.getX();
+            double posY = this.getY();
+            double posZ = this.getZ() + dir.x * distToTravel;
+            return this.teleport(posX, posY, posZ);
+        }else {
+            return this.teleport(entity.getX(), entity.getY(), entity.getZ());
+        }
+//        Vec3 dir = new Vec3(this.getX() - entity.getX(), this.getY(0.5) - entity.getEyeY(), this.getZ() - entity.getZ());
+//        dir = dir.normalize();
+//        double d = 16.0;
+//        double xx = this.getX() + (this.random.nextDouble() - 0.5) * 8.0 - dir.x * 16.0;
+//        double yy = this.getY() + (this.random.nextInt(16) - 8) - dir.y * 16.0;
+//        double zz = this.getZ() + (this.random.nextDouble() - 0.5) * 8.0 - dir.z * 16.0;
+//        return this.teleport(xx, yy, zz);
     }
 
     //custom goal
@@ -196,7 +209,7 @@ public class VoidProwlerEntity extends Monster {
                 super.setTarget(null);
             } else {
                 if (this.target != null && !this.voidProwler.isPassenger()) {
-                    if (this.target.distanceToSqr(this.voidProwler) > 20
+                    if (this.target.distanceToSqr(this.voidProwler) > 8
                             && this.teleportTime++ >= this.adjustedTickDelay(30)
                             && this.voidProwler.teleportTowardsEntity(this.target)) {
                         this.teleportTime = 0;
