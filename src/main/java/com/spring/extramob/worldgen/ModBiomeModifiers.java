@@ -20,6 +20,8 @@ import java.util.List;
 public class ModBiomeModifiers {
     //place resource_key here
     public static final ResourceKey<BiomeModifier> SPAWN_SANGLIER = registerKey("spawn_sanglier");
+    public static final ResourceKey<BiomeModifier> SPAWN_VOID_PROWLER = registerKey("spawn_void_prowler");
+
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);
@@ -34,6 +36,15 @@ public class ModBiomeModifiers {
                         biomes.getOrThrow(Biomes.JUNGLE)),
                 WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.SANGLIER.get(),
                         1,8),5)))
+        ));
+
+        context.register(SPAWN_VOID_PROWLER, new BiomeModifiers.AddSpawnsBiomeModifier(
+                HolderSet.direct(
+                        biomes.getOrThrow(Biomes.END_HIGHLANDS),
+                        biomes.getOrThrow(Biomes.END_BARRENS),
+                        biomes.getOrThrow(Biomes.SMALL_END_ISLANDS)),
+                WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.VOIDPROWLER.get(),
+                        1,2),6)))
         ));
     }
 
