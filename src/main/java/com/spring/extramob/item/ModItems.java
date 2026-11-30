@@ -28,6 +28,11 @@ public class ModItems {
             properties ->  new SpawnEggItem(properties.spawnEgg(ModEntities.SANGLIER.get()))
     );
 
+    public static final DeferredItem<Item> VOIDPROWLER_SPAWN_EG = ITEMS.registerItem(
+            "voidprowler_spawn_egg",
+            properties ->  new SpawnEggItem(properties.spawnEgg(ModEntities.SANGLIER.get()))
+    );
+
     public static final DeferredItem<Item> TEST_ITEM = ITEMS.registerSimpleItem(
             "test_item",
             properties ->  properties

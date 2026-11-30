@@ -29,6 +29,7 @@ public class VoidProwlerModel extends EntityModel<VoidProwlerRenderState> {
 
 	protected  final KeyframeAnimation walkingAnimation;
 	protected  final KeyframeAnimation idleAnimation;
+	protected  final KeyframeAnimation tpPoseAnimation;
 
 	public VoidProwlerModel(ModelPart root) {
         super(root);
@@ -46,6 +47,7 @@ public class VoidProwlerModel extends EntityModel<VoidProwlerRenderState> {
 
 		walkingAnimation = VoidProwlerAnimations.Walk.bake(root);
 		idleAnimation = VoidProwlerAnimations.Idle.bake(root);
+		tpPoseAnimation = VoidProwlerAnimations.PoseTp1.bake(root);
 
 
 	}
@@ -97,6 +99,7 @@ public class VoidProwlerModel extends EntityModel<VoidProwlerRenderState> {
 
 		this.walkingAnimation.applyWalk(state.walkAnimationPos,state.walkAnimationSpeed,2f,2.5f);
 		this.idleAnimation.apply(state.idleAnimationState,state.ageInTicks,1);
+		this.tpPoseAnimation.apply(state.tpPoseAnimationState,state.ageInTicks,1);
 	}
 
 	private void applyHeadRotation(float headYaw, float headPitch) {

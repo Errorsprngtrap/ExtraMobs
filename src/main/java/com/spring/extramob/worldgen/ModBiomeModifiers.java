@@ -44,7 +44,7 @@ public class ModBiomeModifiers {
                         biomes.getOrThrow(Biomes.END_BARRENS),
                         biomes.getOrThrow(Biomes.SMALL_END_ISLANDS)),
                 WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.VOIDPROWLER.get(),
-                        1,2),6)))
+                        1,10),150)))
         ));
     }
 

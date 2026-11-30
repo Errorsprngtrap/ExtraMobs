@@ -22,6 +22,8 @@ public class ModModelProviders extends ModelProvider {
         itemModels.generateFlatItem(ModItems.SANGLIER_lEATHER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.SANGLIER_SPAWN_EG.get(), ModelTemplates.FLAT_ITEM);
 
+        itemModels.generateFlatItem(ModItems.VOIDPROWLER_SPAWN_EG.get(), ModelTemplates.FLAT_ITEM);
+
         itemModels.generateFlatItem(ModItems.TEST_ITEM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.TEST_ITEM_TWO.get(), ModelTemplates.FLAT_ITEM);
 
