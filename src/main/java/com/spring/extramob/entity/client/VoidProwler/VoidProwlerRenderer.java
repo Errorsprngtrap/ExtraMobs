@@ -36,5 +36,6 @@ public class VoidProwlerRenderer extends MobRenderer<VoidProwlerEntity,VoidProwl
     public void extractRenderState(VoidProwlerEntity entity, VoidProwlerRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
         state.idleAnimationState.copyFrom(entity.idleAnimationState);
+        state.tpPoseAnimationState.copyFrom(entity.poseAnimationState);
     }
 }
