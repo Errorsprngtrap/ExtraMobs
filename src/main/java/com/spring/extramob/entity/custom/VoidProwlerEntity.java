@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
@@ -14,6 +15,8 @@ import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -49,7 +52,10 @@ public class VoidProwlerEntity extends Monster {
 
     private int poseStartTick = 0;
 
-
+    private static final Identifier SPEED_MODIFIER_ATTACKING_ID = Identifier.withDefaultNamespace("attacking");
+    private static final AttributeModifier SPEED_MODIFIER_ATTACKING = new AttributeModifier(
+            SPEED_MODIFIER_ATTACKING_ID, (-55.0F), AttributeModifier.Operation.ADD_VALUE
+    );
 
     private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
     private boolean isPosing = false;
@@ -93,13 +99,18 @@ public class VoidProwlerEntity extends Monster {
         }
 
         if (!this.level().isClientSide()) {
+            AttributeInstance movementSpeed = this.getAttribute(Attributes.MOVEMENT_SPEED);
             if (this.isPosing){
                 if (poseStartTick == 0){
                     poseStartTick = this.tickCount;
+                    movementSpeed.addTransientModifier(SPEED_MODIFIER_ATTACKING);
+
                 }
                 if (this.tickCount - poseStartTick >= 20){
                     this.entityData.set(DATA_POSING,false);
                     poseStartTick = 0;
+                    movementSpeed.removeModifier(SPEED_MODIFIER_ATTACKING_ID);
+
                 }
             }
         }
