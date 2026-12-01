@@ -3,10 +3,15 @@ package com.spring.extramob.entity.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.TimeUtil;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -17,6 +22,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Endermite;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +33,10 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class VoidProwlerEntity extends Monster {
     //Idle Animation
@@ -36,6 +45,8 @@ public class VoidProwlerEntity extends Monster {
 
     public final AnimationState poseAnimationState = new AnimationState();
     private int poseAnimationTimeout = 0;
+
+    private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
 
 
 
@@ -173,6 +184,7 @@ public class VoidProwlerEntity extends Monster {
             double posX = this.getX() - dir.x * distToTravel;
             double posY = this.getY() +(this.random.nextInt(16)) - dir.y * distToTravel;
             double posZ = this.getZ() - dir.z * distToTravel;
+
             return this.teleport(posX, posY, posZ);
         }else {
             return this.teleport(entity.getX(), entity.getY(), entity.getZ());
@@ -212,5 +224,27 @@ public class VoidProwlerEntity extends Monster {
                 super.tick();
             }
         }
+    }
+
+    //data
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder entityData) {
+        super.defineSynchedData(entityData);
+        entityData.define(DATA_POSING, false);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        if(DATA_POSING.equals(accessor) && this.level().isClientSide()){
+            //something something
+        }
+        super.onSyncedDataUpdated(accessor);
+
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
     }
 }
