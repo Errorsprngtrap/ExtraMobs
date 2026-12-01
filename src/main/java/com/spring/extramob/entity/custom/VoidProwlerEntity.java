@@ -47,7 +47,7 @@ public class VoidProwlerEntity extends Monster {
     private int poseAnimationTimeout = 0;
 
     private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
-
+    private boolean isPosing = false;
 
 
     public VoidProwlerEntity(EntityType<? extends Monster> type, Level level) {
@@ -89,12 +89,27 @@ public class VoidProwlerEntity extends Monster {
     }
 
     private void setupAnimationStates() {
-        if (this.idleAnimationTimeout <= 0) {
-            this.idleAnimationTimeout = 20;
-            this.idleAnimationState.start(this.tickCount);
-        } else {
-            this.idleAnimationTimeout--;
+        if (this.isPosing) {
+            if (this.poseAnimationTimeout <= 0) {
+                this.poseAnimationTimeout = 20;
+                this.poseAnimationState.start(this.tickCount);
+            }else  {
+                this.poseAnimationTimeout --;
+            }
+
+        }else {
+            if (this.idleAnimationTimeout <= 0) {
+                this.idleAnimationTimeout = 20;
+                this.idleAnimationState.start(this.tickCount);
+            } else {
+                this.idleAnimationTimeout--;
+            }
         }
+    }
+
+    private boolean poseBool(){
+        isPosing = this.entityData.get(DATA_POSING);
+        return isPosing;
     }
 
     //hurt
@@ -185,8 +200,11 @@ public class VoidProwlerEntity extends Monster {
             double posY = this.getY() +(this.random.nextInt(16)) - dir.y * distToTravel;
             double posZ = this.getZ() - dir.z * distToTravel;
 
+            this.entityData.set(DATA_POSING,true);
+
             return this.teleport(posX, posY, posZ);
         }else {
+            this.entityData.set(DATA_POSING,true);
             return this.teleport(entity.getX(), entity.getY(), entity.getZ());
         }
     }
@@ -237,14 +255,10 @@ public class VoidProwlerEntity extends Monster {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
         if(DATA_POSING.equals(accessor) && this.level().isClientSide()){
-            //something something
+
         }
         super.onSyncedDataUpdated(accessor);
 
     }
 
-    @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-    }
 }
