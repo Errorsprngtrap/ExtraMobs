@@ -59,11 +59,9 @@ public class VoidProwlerEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
     private boolean isPosing = false;
 
-
     public VoidProwlerEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
     }
-
 
     @Override
     protected void registerGoals() {
