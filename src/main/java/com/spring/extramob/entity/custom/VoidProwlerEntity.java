@@ -90,10 +90,7 @@ public class VoidProwlerEntity extends Monster {
         }
 
         if (this.isPosing){
-            if(this.poseAnimationTimeoutServ <= 0) {
-                this.poseAnimationTimeoutServ = 20;
-                this.poseAnimationTimeoutServ
-            }
+
         }
     }
 
@@ -264,7 +261,7 @@ public class VoidProwlerEntity extends Monster {
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
-        if(DATA_POSING.equals(accessor) && this.level().isClientSide()){
+        if(DATA_POSING.equals(accessor) ){
             this.poseBool();
         }
         super.onSyncedDataUpdated(accessor);
