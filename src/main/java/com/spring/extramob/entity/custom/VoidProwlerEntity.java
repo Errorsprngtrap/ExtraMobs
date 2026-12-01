@@ -47,6 +47,9 @@ public class VoidProwlerEntity extends Monster {
     private int poseAnimationTimeout = 0;
     private int poseAnimationTimeoutServ = 0;
 
+    private int poseStartTick = 0;
+
+
 
     private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
     private boolean isPosing = false;
@@ -90,8 +93,17 @@ public class VoidProwlerEntity extends Monster {
         }
 
         if (this.isPosing){
+            if (poseStartTick == 0){
+                poseStartTick = this.tickCount;
+            }
+            if (this.tickCount - poseStartTick >= 20){
+                this.entityData.set(DATA_POSING,false);
+                poseStartTick = 0;
 
+            }
         }
+
+
     }
 
     private void setupAnimationStates() {
