@@ -48,7 +48,6 @@ public class VoidProwlerEntity extends Monster {
 
     public final AnimationState poseAnimationState = new AnimationState();
     private int poseAnimationTimeout = 0;
-    private int poseAnimationTimeoutServ = 0;
 
     private int poseStartTick = 0;
 
