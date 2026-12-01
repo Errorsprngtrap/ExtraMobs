@@ -45,6 +45,8 @@ public class VoidProwlerEntity extends Monster {
 
     public final AnimationState poseAnimationState = new AnimationState();
     private int poseAnimationTimeout = 0;
+    private int poseAnimationTimeoutServ = 0;
+
 
     private static final EntityDataAccessor<Boolean> DATA_POSING= SynchedEntityData.defineId(VoidProwlerEntity.class, EntityDataSerializers.BOOLEAN);
     private boolean isPosing = false;
@@ -86,6 +88,13 @@ public class VoidProwlerEntity extends Monster {
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
         }
+
+        if (this.isPosing){
+            if(this.poseAnimationTimeoutServ <= 0) {
+                this.poseAnimationTimeoutServ = 20;
+                this.poseAnimationTimeoutServ
+            }
+        }
     }
 
     private void setupAnimationStates() {
@@ -94,19 +103,10 @@ public class VoidProwlerEntity extends Monster {
                 this.poseAnimationTimeout = 20;
                 this.poseAnimationState.start(this.tickCount);
             }else if(this.poseAnimationTimeout - 1 <= 0){
-                this.entityData.set(DATA_POSING, false);
-                this.poseAnimationTimeout = 20;
+                this.poseAnimationTimeout = 0;
             }else {
                this.poseAnimationTimeout --;
             }
-
-
-            //if (this.poseAnimationTimeout <= 0) {
-              //  this.poseAnimationTimeout = 20;
-                //this.poseAnimationState.start(this.tickCount);
-            //}else  {
-              //  this.poseAnimationTimeout --;
-            //}
         }else {
             if (this.idleAnimationTimeout <= 0) {
                 this.idleAnimationTimeout = 20;
@@ -243,7 +243,7 @@ public class VoidProwlerEntity extends Monster {
             } else {
                 if (this.target != null && !this.voidProwler.isPassenger()) {
                     if (this.target.distanceToSqr(this.voidProwler) > 8
-                            && this.teleportTime++ >= this.adjustedTickDelay(30)
+                            && this.teleportTime++ >= this.adjustedTickDelay(60)
                             && this.voidProwler.teleportTowardsEntity(this.target)) {
                         this.teleportTime = 0;
                     }
