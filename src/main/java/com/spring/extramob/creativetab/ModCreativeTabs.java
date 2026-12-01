@@ -23,6 +23,7 @@ public class ModCreativeTabs {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.SANGLIER_lEATHER);
                         output.accept(ModItems.SANGLIER_SPAWN_EG);
+                        output.accept(ModItems.VOIDPROWLER_SPAWN_EG);
 
                         output.accept(ModItems.TEST_ITEM);
                         output.accept(ModItems.TEST_ITEM_TWO);
