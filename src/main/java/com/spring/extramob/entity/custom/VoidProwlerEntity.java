@@ -92,17 +92,18 @@ public class VoidProwlerEntity extends Monster {
             this.setupAnimationStates();
         }
 
-        if (this.isPosing){
-            if (poseStartTick == 0){
-                poseStartTick = this.tickCount;
-            }
-            if (this.tickCount - poseStartTick >= 20){
-                this.entityData.set(DATA_POSING,false);
-                poseStartTick = 0;
+        if (!this.level().isClientSide()) {
+            if (this.isPosing){
+                if (poseStartTick == 0){
+                    poseStartTick = this.tickCount;
+                }
+                if (this.tickCount - poseStartTick >= 20){
+                    this.entityData.set(DATA_POSING,false);
+                    poseStartTick = 0;
 
+                }
             }
         }
-
 
     }
 
