@@ -96,7 +96,6 @@ public class VoidProwlerEntity extends Monster {
             }else  {
                 this.poseAnimationTimeout --;
             }
-
         }else {
             if (this.idleAnimationTimeout <= 0) {
                 this.idleAnimationTimeout = 20;
