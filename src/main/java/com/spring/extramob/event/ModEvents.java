@@ -29,6 +29,7 @@ public class ModEvents {
     public static void onRegisterAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.SANGLIER.get(), SanglierEntity.createSanglierAttributes().build());
         event.put(ModEntities.VOIDPROWLER.get(), VoidProwlerEntity.createVoidProwlerAttributes().build());
+        event.put(ModEntities.SEAHORSE.get(), SeahorseEntity.createSeaHorseAttributes().build());
 
         event.put(ModEntities.CUBEMOB.get(), CubeMobEntity.createCubeMobAttributes().build());
         event.put(ModEntities.PUFFBALL.get(), PuffBallEntity.createPuffBallAttributes().build());
