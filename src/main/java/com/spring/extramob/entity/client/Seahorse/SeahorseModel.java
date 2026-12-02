@@ -40,7 +40,7 @@ public class SeahorseModel extends EntityModel<SeahorseRenderState> {
 		this.t4 = this.t3.getChild("t4");
 		this.t5 = this.t4.getChild("t5");
 
-		idleAnimation = VoidProwlerAnimations.Idle.bake(root);
+		idleAnimation = SeahorseAnimation.Idle.bake(root);
 
 	}
 
