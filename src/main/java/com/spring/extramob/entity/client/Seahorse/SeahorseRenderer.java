@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.spring.extramob.ExtraMob;
 import com.spring.extramob.entity.client.ModModelLayerLocations;
 import com.spring.extramob.entity.custom.SeahorseEntity;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -28,6 +27,12 @@ public class SeahorseRenderer extends MobRenderer<SeahorseEntity,SeahorseRenderS
 
     @Override
     public void submit(SeahorseRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+        if(state.isBaby){
+            poseStack.scale(0.5f,0.5f,0.5f);
+
+        }else{
+            poseStack.scale(1f,1f,1f);
+        }
         super.submit(state, poseStack, submitNodeCollector, camera);
     }
 
