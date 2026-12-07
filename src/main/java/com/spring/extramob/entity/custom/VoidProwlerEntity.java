@@ -100,14 +100,14 @@ public class VoidProwlerEntity extends Monster {
         if (!this.level().isClientSide()) {
             AttributeInstance movementSpeed = this.getAttribute(Attributes.MOVEMENT_SPEED);
             if (this.isPosing){
-                if (poseStartTick == 0){
-                    poseStartTick = this.tickCount;
+                if (this.poseStartTick == 0){
+                    this.poseStartTick = this.tickCount;
                     movementSpeed.addTransientModifier(SPEED_MODIFIER_ATTACKING);
 
                 }
-                if (this.tickCount - poseStartTick >= 20){
+                if (this.tickCount - this.poseStartTick >= 20){
                     this.entityData.set(DATA_POSING,false);
-                    poseStartTick = 0;
+                    this.poseStartTick = 0;
                     movementSpeed.removeModifier(SPEED_MODIFIER_ATTACKING_ID);
 
                 }

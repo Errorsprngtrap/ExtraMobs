@@ -31,8 +31,8 @@ public class SeaHorse_Projectile_Renderer extends EntityRenderer<SeaHorseProject
 
         poseStack.pushPose();
 
-//        poseStack.scale(-1.0F, -1.0F, 1.0F);
-//        poseStack.translate(0.0F, -1.501F, 0.0F);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        poseStack.translate(0.0F, -1.501F, 0.0F);
 
         submitNodeCollector.submitModel(
                 this.model, state, poseStack, SEAHORSE_PORJECTILE_LOCATION, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null
