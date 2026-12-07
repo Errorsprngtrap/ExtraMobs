@@ -41,6 +41,11 @@ public class SeaHorseProjectileEntity extends Projectile {
     }
 
     @Override
+    protected double getDefaultGravity() {
+        return 0.01F;
+    }
+
+    @Override
     public void tick() {
         super.tick();
         Vec3 movement = this.getDeltaMovement();

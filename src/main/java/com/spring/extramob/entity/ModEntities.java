@@ -50,7 +50,7 @@ public class ModEntities {
             ()-> EntityType.Builder.of(VoidProwlerEntity::new, MobCategory.MONSTER).sized(1,3).build(VOIDPROWLER_KEY));
 
     public static final Supplier<EntityType<SeahorseEntity>> SEAHORSE = ENTITY_TYPES.register("seahorse",
-            ()-> EntityType.Builder.of(SeahorseEntity::new, MobCategory.MONSTER).sized(1,3).noLootTable().build(SEAHORSE_KEY));
+            ()-> EntityType.Builder.of(SeahorseEntity::new, MobCategory.MONSTER).sized(1,1).noLootTable().build(SEAHORSE_KEY));
 
     public static final Supplier<EntityType<SeaHorseProjectileEntity>> SEAHORSE_PROJECTILE =  ENTITY_TYPES.register("seahorse_projectile",
             () -> EntityType.Builder.<SeaHorseProjectileEntity>of(SeaHorseProjectileEntity::new,MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(SEAHORSE_PROJECTILE_KEY));

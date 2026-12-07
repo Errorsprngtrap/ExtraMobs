@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -27,9 +28,6 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
     //Idle Animation
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
-    private boolean shoot = false;
-    private int shootTimer = 60;
-    private int shootTimerStartTick = 0;
 
 
     public SeahorseEntity(EntityType<? extends AgeableWaterCreature> type, Level level) {
@@ -43,7 +41,9 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new RandomSwimmingGoal(this, 1.0, 10));
         this.goalSelector.addGoal(1, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.25, 60, 20.0F));
+
+        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.targetSelector.addGoal(0, new AttackDrownedGoal(this));
 
     }
@@ -60,18 +60,6 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
         super.tick();
         if (this.level().isClientSide()) {
             this.setupAnimationStates();
-        }
-
-        if (!this.level().isClientSide()) {
-            if (shoot){
-                if (this.shootTimerStartTick == 0) {
-                    this.shootTimerStartTick = this.tickCount;
-                }
-                if (this.tickCount - this.shootTimerStartTick >= shootTimer){
-                    this.shoot = false;
-                    this.shootTimerStartTick = 0;
-                }
-            }
         }
 
     }
@@ -100,10 +88,9 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
         double zd = target.getZ() - this.getZ();
         double yo = Math.sqrt(xd * xd + zd * zd) * 0.2F;
         if (this.level() instanceof ServerLevel serverLevel) {
-           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd + yo, zd, 1.5F, 10.0F);
+           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd + yo, zd, 4F, 5.0F);
         }
 
-        this.shoot = true;
 //        LlamaSpit spit = new LlamaSpit(this.level(), this);
 //        double xd = target.getX() - this.getX();
 //        double yd = target.getY(0.3333333333333333) - spit.getY();
@@ -132,9 +119,7 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
-        if (!shoot) {
-            this.spit(target);
-        }
+        this.spit(target);
     }
 
     private static class AttackDrownedGoal extends NearestAttackableTargetGoal<Drowned> {
