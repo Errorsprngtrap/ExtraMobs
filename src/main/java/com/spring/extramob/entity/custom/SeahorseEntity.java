@@ -9,14 +9,17 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.AgeableWaterCreature;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-public class SeahorseEntity extends AgeableWaterCreature implements NeutralMob, RangedAttackMob {
+public class SeahorseEntity extends AgeableWaterCreature implements RangedAttackMob {
     //Idle Animation
     public final AnimationState idleAnimationState = new AnimationState();
     private int idleAnimationTimeout = 0;
@@ -65,33 +68,25 @@ public class SeahorseEntity extends AgeableWaterCreature implements NeutralMob, 
         return null;
     }
 
-    @Override
-    public long getPersistentAngerEndTime() {
-        return 0;
-    }
 
-    @Override
-    public void setPersistentAngerEndTime(long endTime) {
-
-    }
-
-    @Override
-    public @Nullable EntityReference<LivingEntity> getPersistentAngerTarget() {
-        return null;
-    }
-
-    @Override
-    public void setPersistentAngerTarget(@Nullable EntityReference<LivingEntity> persistentAngerTarget) {
-
-    }
-
-    @Override
-    public void startPersistentAngerTimer() {
-
+    private void spit(LivingEntity target) {
     }
 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
 
     }
+
+    private static class AttackDrownedGoal extends NearestAttackableTargetGoal<Drowned> {
+        public AttackDrownedGoal(SeahorseEntity seahorseEntity) {
+            super(seahorseEntity, Drowned.class,6,false,true,((target, level) -> target.isAlive()));
+        }
+
+        @Override
+        protected double getFollowDistance() {
+            return super.getFollowDistance() * 0.25;
+        }
+    }
+
+
 }
