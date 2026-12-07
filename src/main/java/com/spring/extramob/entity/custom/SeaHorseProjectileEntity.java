@@ -93,7 +93,7 @@ public class SeaHorseProjectileEntity extends Projectile {
 
         for (int i = 0; i < 7; i++) {
             double k = 0.4 + 0.1 * i;
-            this.level().addParticle(ParticleTypes.SPIT, this.getX(), this.getY(), this.getZ(), movement.x * k, movement.y, movement.z * k);
+            this.level().addParticle(ParticleTypes.BUBBLE, this.getX(), this.getY(), this.getZ(), movement.x * k, movement.y, movement.z * k);
         }
 
         this.setDeltaMovement(movement);

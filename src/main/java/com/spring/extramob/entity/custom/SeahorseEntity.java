@@ -86,7 +86,7 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
         double yd = target.getY(0.3333333333333333) - projectile.getY();
         double zd = target.getZ() - this.getZ();
         if (this.level() instanceof ServerLevel serverLevel) {
-           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd, zd, 4F, 5.0F);
+           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd, zd, 4F, 0.4F);
         }
 
 //        LlamaSpit spit = new LlamaSpit(this.level(), this);
