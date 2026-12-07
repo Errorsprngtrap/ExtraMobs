@@ -15,6 +15,8 @@ import com.spring.extramob.entity.client.Sanglier.BabySanglierModel;
 import com.spring.extramob.entity.client.Sanglier.SanglierModel;
 import com.spring.extramob.entity.client.Sanglier.SanglierModelAdult;
 import com.spring.extramob.entity.client.Sanglier.SanglierRenderer;
+import com.spring.extramob.entity.client.SeaHorse_Projectile.SeaHorse_Projectile_Model;
+import com.spring.extramob.entity.client.SeaHorse_Projectile.SeaHorse_Projectile_Renderer;
 import com.spring.extramob.entity.client.Seahorse.SeahorseModel;
 import com.spring.extramob.entity.client.Seahorse.SeahorseRenderer;
 import com.spring.extramob.entity.client.VoidProwler.VoidProwlerEyeModel;
@@ -64,6 +66,8 @@ public class ExtraMobClient {
         EntityRenderers.register(ModEntities.SANGLIER.get(), SanglierRenderer::new);
         EntityRenderers.register(ModEntities.VOIDPROWLER.get(), VoidProwlerRenderer::new);
         EntityRenderers.register(ModEntities.SEAHORSE.get(), SeahorseRenderer::new);
+        EntityRenderers.register(ModEntities.SEAHORSE_PROJECTILE.get(), SeaHorse_Projectile_Renderer::new);
+
 
         EntityRenderers.register(ModEntities.CUBEMOB.get(), CubeMobRenderer::new);
         EntityRenderers.register(ModEntities.PUFFBALL.get(), PuffBallRenderer::new);
@@ -83,6 +87,7 @@ public class ExtraMobClient {
         event.registerLayerDefinition(ModModelLayerLocations.VOIDPROWLER_MOUTH, VoidProwlerMouthModel::createBodyLayer);
 
         event.registerLayerDefinition(ModModelLayerLocations.SEAHORSE, SeahorseModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayerLocations.SEAHORSE_PROJECTILE, SeaHorse_Projectile_Model::createBodyLayer);
 
         event.registerLayerDefinition(ModModelLayerLocations.CUBEMOB, CubeMobModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayerLocations.PUFFBALL, PuffBallModel::createBodyLayer);

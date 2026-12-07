@@ -23,6 +23,9 @@ public class ModModelLayerLocations {
     public static final ModelLayerLocation SEAHORSE =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(ExtraMob.MOD_ID,"seahorse"),"main");
 
+    public static final ModelLayerLocation SEAHORSE_PROJECTILE =
+            new ModelLayerLocation(Identifier.fromNamespaceAndPath(ExtraMob.MOD_ID,"seahorse_projectile"),"main");
+
 
     public static final ModelLayerLocation CUBEMOB =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath(ExtraMob.MOD_ID,"cubemob"),"main");
