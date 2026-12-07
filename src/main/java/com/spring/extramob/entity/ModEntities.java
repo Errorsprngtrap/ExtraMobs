@@ -52,9 +52,8 @@ public class ModEntities {
     public static final Supplier<EntityType<SeahorseEntity>> SEAHORSE = ENTITY_TYPES.register("seahorse",
             ()-> EntityType.Builder.of(SeahorseEntity::new, MobCategory.MONSTER).sized(1,3).noLootTable().build(SEAHORSE_KEY));
 
-    public static final ResourceKey<EntityType<?>> SEAHORSE_PROJECTILE =  ResourceKey.create(Registries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath(ExtraMob.MOD_ID, "seahorse_projectile"));
-
+    public static final Supplier<EntityType<SeaHorseProjectileEntity>> SEAHORSE_PROJECTILE =  ENTITY_TYPES.register("seahorse_projectile",
+            () -> EntityType.Builder.of(SeaHorseProjectileEntity::new,MobCategory.MISC).noLootTable().sized(0.15F,0.15F).build(SEAHORSE_PROJECTILE_KEY));
 
     public static final Supplier<EntityType<CubeMobEntity>> CUBEMOB = ENTITY_TYPES.register("cubemob",
             ()-> EntityType.Builder.of(CubeMobEntity::new, MobCategory.CREATURE).sized(1,1).build(CUBEMOB_KEY));
