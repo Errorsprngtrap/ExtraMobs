@@ -13,12 +13,10 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.AgeableWaterCreature;
-import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.LlamaSpit;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -50,8 +48,9 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
 
     //attribute
     public static AttributeSupplier.Builder createSeaHorseAttributes() {
-        return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, (double) 20.0F);
+        return Mob.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, (double) 20.0F)
+                .add(Attributes.FOLLOW_RANGE, 16.0D);
     }
 
     //anim
@@ -86,9 +85,8 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
         double xd = target.getX() - this.getX();
         double yd = target.getY(0.3333333333333333) - projectile.getY();
         double zd = target.getZ() - this.getZ();
-        double yo = Math.sqrt(xd * xd + zd * zd) * 0.2F;
         if (this.level() instanceof ServerLevel serverLevel) {
-           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd + yo, zd, 4F, 5.0F);
+           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd, zd, 4F, 5.0F);
         }
 
 //        LlamaSpit spit = new LlamaSpit(this.level(), this);
@@ -124,12 +122,12 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
 
     private static class AttackDrownedGoal extends NearestAttackableTargetGoal<Drowned> {
         public AttackDrownedGoal(SeahorseEntity seahorseEntity) {
-            super(seahorseEntity, Drowned.class,6,false,true,((target, level) -> target.isAlive()));
+            super(seahorseEntity, Drowned.class,10,true,true,((target, level) -> target.isAlive()));
         }
 
         @Override
         protected double getFollowDistance() {
-            return super.getFollowDistance() * 0.25;
+            return 16.0F;
         }
     }
 

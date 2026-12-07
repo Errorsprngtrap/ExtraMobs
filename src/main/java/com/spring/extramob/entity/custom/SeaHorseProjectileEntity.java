@@ -42,7 +42,7 @@ public class SeaHorseProjectileEntity extends Projectile {
 
     @Override
     protected double getDefaultGravity() {
-        return 0.01F;
+        return 0.0F;
     }
 
     @Override
@@ -57,7 +57,7 @@ public class SeaHorseProjectileEntity extends Projectile {
         double z = this.getZ() + movement.z;
         this.updateRotation();
         float inertia = 0.99F;
-        if (this.level().getBlockStates(this.getBoundingBox()).noneMatch(BlockBehaviour.BlockStateBase::isAir)) {
+        if (this.level().getBlockStates(this.getBoundingBox()).anyMatch(BlockBehaviour.BlockStateBase::isAir)) {
             this.discard();
         } else {
             this.setDeltaMovement(movement.scale(0.99F));
