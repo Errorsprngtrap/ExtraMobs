@@ -4,9 +4,11 @@ import com.spring.extramob.ExtraMob;
 import com.spring.extramob.entity.ModEntities;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.biome.Biomes;
@@ -21,6 +23,7 @@ public class ModBiomeModifiers {
     //place resource_key here
     public static final ResourceKey<BiomeModifier> SPAWN_SANGLIER = registerKey("spawn_sanglier");
     public static final ResourceKey<BiomeModifier> SPAWN_VOID_PROWLER = registerKey("spawn_void_prowler");
+    public static final ResourceKey<BiomeModifier> SPAWN_SEAHORSE = registerKey("spawn_seahorse");
 
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
@@ -45,6 +48,16 @@ public class ModBiomeModifiers {
                         biomes.getOrThrow(Biomes.SMALL_END_ISLANDS)),
                 WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.VOIDPROWLER.get(),
                         1,10),150)))
+        ));
+
+        context.register(SPAWN_SEAHORSE, new BiomeModifiers.AddSpawnsBiomeModifier(
+                HolderSet.direct(
+                        biomes.getOrThrow(Biomes.DEEP_OCEAN),
+                        biomes.getOrThrow(Biomes.OCEAN),
+                        biomes.getOrThrow(Biomes.COLD_OCEAN),
+                        biomes.getOrThrow(Biomes.DEEP_COLD_OCEAN)),
+                WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.SEAHORSE.get(),
+                        3,10),3)))
         ));
     }
 

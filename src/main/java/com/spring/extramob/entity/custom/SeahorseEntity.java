@@ -37,11 +37,11 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new RandomSwimmingGoal(this, 1.0, 10));
-        this.goalSelector.addGoal(1, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.25, 60, 20.0F));
-
+        this.goalSelector.addGoal(0, new RangedAttackGoal(this, 1, 60, 20.0F));
+        this.goalSelector.addGoal(1, new RandomSwimmingGoal(this, 1.0, 10));
+        this.goalSelector.addGoal(2, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0F));
+
         this.targetSelector.addGoal(0, new AttackDrownedGoal(this));
 
     }
@@ -86,33 +86,8 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
         double yd = target.getY(0.3333333333333333) - projectile.getY();
         double zd = target.getZ() - this.getZ();
         if (this.level() instanceof ServerLevel serverLevel) {
-           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd, zd, 4F, 0.4F);
+           Projectile.spawnProjectileUsingShoot(projectile, serverLevel, ItemStack.EMPTY, xd, yd, zd, 2F, 0.4F);
         }
-
-//        LlamaSpit spit = new LlamaSpit(this.level(), this);
-//        double xd = target.getX() - this.getX();
-//        double yd = target.getY(0.3333333333333333) - spit.getY();
-//        double zd = target.getZ() - this.getZ();
-//        double yo = Math.sqrt(xd * xd + zd * zd) * 0.2F;
-//        if (this.level() instanceof ServerLevel serverLevel) {
-//            Projectile.spawnProjectileUsingShoot(spit, serverLevel, ItemStack.EMPTY, xd, yd + yo, zd, 1.5F, 10.0F);
-//        }
-//
-//        if (!this.isSilent()) {
-//            this.level()
-//                    .playSound(
-//                            null,
-//                            this.getX(),
-//                            this.getY(),
-//                            this.getZ(),
-//                            SoundEvents.LLAMA_SPIT,
-//                            this.getSoundSource(),
-//                            1.0F,
-//                            1.0F + (this.random.nextFloat() - this.random.nextFloat()) * 0.2F
-//                    );
-//        }
-//
-//        this.shoot = true;
     }
 
     @Override
