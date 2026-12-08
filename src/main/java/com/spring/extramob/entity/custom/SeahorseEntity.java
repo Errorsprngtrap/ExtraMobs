@@ -37,8 +37,8 @@ public class SeahorseEntity extends AgeableWaterCreature implements RangedAttack
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new RangedAttackGoal(this, 1, 60, 20.0F));
-        this.goalSelector.addGoal(1, new RandomSwimmingGoal(this, 1.0, 10));
+        this.goalSelector.addGoal(0, new RangedAttackGoal(this, 1, 80, 20.0F));
+        this.goalSelector.addGoal(1, new RandomSwimmingGoal(this, 1.1, 10));
         this.goalSelector.addGoal(2, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0F));
 
