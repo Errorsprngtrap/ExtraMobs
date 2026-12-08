@@ -8,6 +8,7 @@ import com.spring.extramob.potion.ModPotion;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -44,6 +45,9 @@ public class ModEvents {
 
         event.register(ModEntities.VOIDPROWLER.get(),SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules,RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
+        event.register(ModEntities.SEAHORSE.get(),SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                AgeableWaterCreature::checkSurfaceAgeableWaterCreatureSpawnRules,RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
 }

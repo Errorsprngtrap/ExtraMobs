@@ -57,7 +57,7 @@ public class ModBiomeModifiers {
                         biomes.getOrThrow(Biomes.COLD_OCEAN),
                         biomes.getOrThrow(Biomes.DEEP_COLD_OCEAN)),
                 WeightedList.of(List.of(new Weighted<>(new MobSpawnSettings.SpawnerData(ModEntities.SEAHORSE.get(),
-                        3,10),3)))
+                        3,10),6)))
         ));
     }
 
